@@ -230,7 +230,7 @@ p, dd { text-wrap: pretty; }
 .why { display: grid; gap: 34px; }
 .story { display: grid; gap: 1.25em; max-width: 41em; font-size: clamp(1.125rem, 1.08rem + .2vw, 1.25rem); line-height: 1.58; color: var(--soft); }
 .story .heart { margin-block: .35em; font-size: clamp(1.5625rem, 1.3rem + 1.1vw, 2.125rem); font-weight: 680; letter-spacing: -.026em; line-height: 1.22; color: var(--ink); }
-.story a, .doc a:not(.button), details a { color: var(--ink); text-decoration-color: var(--bright); text-underline-offset: .18em; }
+.story a, .doc a:not(.button), .all-top .lead a, details a { color: var(--ink); text-decoration-color: var(--bright); text-underline-offset: .18em; }
 @media (min-width: 1000px) {
   .why { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 72px; }
   .why h2 { position: sticky; top: 100px; align-self: start; }

@@ -45,7 +45,7 @@ export default () => page({
   <p>It uses no cookies and no statistics, and loads nothing from other sites. Like any website, the server it runs on receives your IP address in order to answer, and may keep it for a while in its technical logs.</p>
 
   <h2>Changes and questions</h2>
-  <p>If this policy changes, the new version will be here with its date. For questions, ${site.email ? `write to <a href="mailto:${site.email}">${site.email}</a> or ` : ""}<a href="${site.github}/issues">open an issue on GitHub</a>, keeping in mind that issues are public. And there’s no need to take any of this on trust: <a href="${site.github}">the source code</a> is there to check.</p>
+  <p>If this policy changes, the new version will be here with its date. For questions, write to <a href="mailto:${site.email}">${site.email}</a>: your address and what you write are used only to answer you. You can also <a href="${site.github}/issues">open an issue on GitHub</a>, keeping in mind that issues are public. And there’s no need to take any of this on trust: <a href="${site.github}">the source code</a> is there to check.</p>
 </div>
 </main>`,
 });

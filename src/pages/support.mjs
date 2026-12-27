@@ -15,15 +15,17 @@ export default () => page({
   up: "../",
   home: "../index.html",
   title: "Support for Orfea",
-  description: "Get help with Orfea: how to report a problem or suggest something, and answers to the most common questions.",
+  description: "Get help with Orfea: where to write, how to report a bug or suggest a change, and answers to the most common questions.",
   body: `<main id="content" class="all">
 <section class="wrap all-top" id="top">
   <h1>Support</h1>
-  <p class="lead">Something isn’t right, or something’s missing? Write on GitHub. Every issue is read, and you’ll get an answer.</p>
+  <p class="lead">Need a hand with Orfea? Write to <a href="mailto:${site.email}">${site.email}</a>.</p>
 </section>
 <div class="wrap doc">
-  <div class="actions"><a class="button" href="${site.github}/issues/new">Report a problem or an idea</a><a class="button quiet" href="${site.github}/issues">See what’s been reported</a></div>
-  ${site.email ? `<p>No GitHub account? Write to <a href="mailto:${site.email}">${site.email}</a>.</p>` : ""}
+  <div class="actions"><a class="button" href="mailto:${site.email}?subject=Orfea">Write an email</a><a class="button quiet" href="${site.github}/issues/new">Open an issue on GitHub</a></div>
+
+  <h2>Bugs and ideas</h2>
+  <p>Found a bug, or is there something you’d change? You can open an issue on GitHub. Every one is read and evaluated, and if a request doesn’t fit Orfea you’ll be told why. Have a look at <a href="${site.github}/issues">what’s been reported</a> first: someone may have got there before you.</p>
 
   <h2>What helps to know</h2>
   <ul>
@@ -32,7 +34,7 @@ export default () => page({
     <li>What you did, what you expected and what happened instead.</li>
     <li>If it’s about the sound, a picture of the Signal Path.</li>
   </ul>
-  <p>Issues are public: leave out your server’s address, your user name and anything that looks like a token.</p>
+  <p>Issues are public: leave out your server’s address, your user name and anything that looks like a token. If you’d rather not share something there, use email.</p>
 
   <h2>Common questions</h2>
   <div class="answers">${answers.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</div>
