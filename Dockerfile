@@ -4,10 +4,11 @@ WORKDIR /site
 COPY build.mjs screens.mjs package.json ./
 COPY src src
 COPY images images
-# The address the site will have, e.g. https://orfea.app. Optional: it fills in the canonical
-# address, the picture shown when the link is shared, robots.txt and the sitemap.
+# The address the site will have, e.g. https://orfea.app. It fills in the canonical address, the
+# picture shown when the link is shared, robots.txt and the sitemap. Left out, a stand-in goes
+# in its place, and nginx swaps it for whatever address each visit comes to.
 ARG SITE_URL=""
-RUN SITE_URL="$SITE_URL" node build.mjs
+RUN SITE_URL="${SITE_URL:-https://address.invalid}" node build.mjs
 
 # nginx without root, listening on 8080.
 FROM nginxinc/nginx-unprivileged:stable-alpine

@@ -97,6 +97,23 @@ const glance = `
   </div>
 </section>`;
 
+// MARK: Why. Giuseppe's own words: change them only if they do.
+
+const why = `
+<section class="sheet" id="why" style="--h:18" aria-labelledby="why-title">
+  <div class="wrap why">
+    <h2 id="why-title">Why Orfea exists</h2>
+    <div class="story">
+      <p>Open-source music clients on Apple platforms often feel like an afterthought. If you self-host your library on Plex, Jellyfin, or Navidrome, you usually have to pick between rough interfaces, unstable playback, or closed-source apps locked behind subscriptions.</p>
+      <p class="heart">Orfea started from a simple frustration: wanting a native Apple player built with the same care for design, speed, and stability that you expect from Apple’s own apps, without giving up control over your music.</p>
+      <p>That means taking the audio side seriously. Bit-perfect playback when your hardware allows it, and a transparent signal path that tells you clearly when something in the chain is resampling or limiting your output. True gapless playback for albums meant to flow from track to track. Optional volume normalization that respects album dynamics instead of flattening a record.</p>
+      <p>You will also actually be heard. Every GitHub issue and App Store review is read and evaluated carefully. When something makes sense to fix or improve, it gets addressed, and when a request doesn’t fit the direction of the app, you will always get a clear explanation of why.</p>
+      <p>One more thing, in the spirit of honesty: Orfea was built side by side by me and Claude. Not blindly vibe-coded and shipped as-is, though. Every feature, architectural choice, and edge case has been reviewed, tested, and refined obsessively, and the whole codebase is <a href="${site.github}">open on GitHub</a> so you can judge the quality for yourself.</p>
+      <p>Orfea is a one-time purchase on the App Store, with no subscriptions and no in-app purchases. The price helps cover the Apple Developer Program fee and the time spent maintaining it properly. At the same time, the full source code is open on GitHub: if you prefer not to pay, or simply want to inspect it, you can always <a href="${site.github}#getting-started">build it yourself from source</a>.</p>
+    </div>
+  </div>
+</section>`;
+
 // MARK: Coloured by the covers
 
 const colours = `
@@ -395,19 +412,20 @@ const privacy = `
       <p class="lead">There’s no Orfea account, no analytics and no tracking. You don’t have to take our word for it: the code is all there, under the GPLv3.</p>
     </div>
     ${facts([
-      ["Who it talks to", "Your server. And plex.tv, when you sign in to Plex."],
+      ["Who it talks to", "Your server. And plex.tv, to sign in to Plex and find your server."],
       ["Passwords are never saved", "Only tokens or API keys, in the Keychain."],
       ["The work happens on your device", "Translations, loudness and waveforms are all worked out there."],
       ["Photos stay closed", "To save a wallpaper, Orfea only asks to add to Photos. It can’t look at the rest."],
       ["Open source", "Read it, build it, change it, share it. If you hand on a version of your own, its source has to come with it."],
       ["Fourteen languages", `In the app, the widgets and on the Watch. <span class="languages">${languages.map(([code, name]) => `<span lang="${code}">${name}</span>`).join(", ")}</span>`],
     ])}
-    <div class="actions">${github("Read the code")}</div>
+    <div class="actions">${github("Read the code")}<a class="button quiet" href="privacy/">Privacy policy</a></div>
   </div>
 </section>`;
 
 const questions = [
   ["When can I get it?", `Orfea isn’t on the App Store or TestFlight yet. It’s on its way: to know when it’s out, follow the project on <a href="${site.github}">GitHub</a>.`],
+  ["What does it cost?", `One purchase on the App Store, with no subscriptions and no in-app purchases. The source is open too, so you can <a href="${site.github}#getting-started">build it yourself</a> without paying.`],
   ["Does it come with music?", "No. Orfea plays the music that’s already on your own Plex, Jellyfin, Navidrome or Subsonic server. It contains none and sells none."],
   ["Which devices and systems do I need?", "An iPhone or iPad with version 26 of its system or later, a Mac with macOS 26 or later, an Apple Watch with watchOS 26 or later."],
   ["Is it lossless over Bluetooth?", "Nothing is lossless over Bluetooth: it compresses the sound again on its way. Orfea keeps the music lossless up to there, and tells you so. For the rest of the way, use a cable."],
@@ -435,5 +453,5 @@ export default () => page({
   file: "index.html",
   title: "Orfea, a music player for Plex, Jellyfin and Navidrome",
   description: "Play your own music from your own server on iPhone, iPad, Mac and Apple Watch. Lossless up to 192 kHz, synced lyrics with translation, an equalizer for each device. Open source.",
-  body: `<main id="content">${hero}${glance}${colours}${sound}${equalizer}${player}${home}${studio}${everywhere}${servers}${privacy}${faq}</main>`,
+  body: `<main id="content">${hero}${glance}${why}${colours}${sound}${equalizer}${player}${home}${studio}${everywhere}${servers}${privacy}${faq}</main>`,
 });

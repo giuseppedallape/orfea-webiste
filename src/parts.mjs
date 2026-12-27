@@ -45,13 +45,17 @@ export function shot(id, { sizes = "300px", eager = false, caption = "", classNa
 
 export const cover = (id, size = 120) => `<img class="cover" src="img/cover-${id}.svg" width="${size}" height="${size}" alt="" loading="lazy">`;
 
-const sections = [["sound", "Sound"], ["equalizer", "Equalizer"], ["player", "Player"], ["home", "Home and library"], ["studio", "Wallpapers"], ["devices", "Devices"], ["servers", "Servers"], ["privacy", "Privacy"], ["questions", "Questions"]];
+const sections = [["why", "Why"], ["sound", "Sound"], ["equalizer", "Equalizer"], ["player", "Player"], ["home", "Home and library"], ["studio", "Wallpapers"], ["devices", "Devices"], ["servers", "Servers"], ["privacy", "Privacy"], ["questions", "Questions"]];
 
-export function page({ title, description, file, body, home = "" }) {
+/// `up` is "../" for a page in a folder of its own, such as privacy/.
+export function page({ title, description, file, body, home = "", up = "" }) {
   const links = sections.map(([id, name]) => `<a href="${home}#${id}">${name}</a>`).join("");
   const address = site.url ? `<link rel="canonical" href="${site.url}/${file === "index.html" ? "" : file}">
 <meta property="og:url" content="${site.url}/${file === "index.html" ? "" : file}">${existsSync(new URL("./img/share.png", import.meta.url)) ? `
 <meta property="og:image" content="${site.url}/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orfea on iPhone and Mac: a native music player for Plex, Jellyfin and Navidrome">
 <meta name="twitter:card" content="summary_large_image">` : ""}` : "";
   return `<!DOCTYPE html>
 <html lang="en">
@@ -61,35 +65,36 @@ export function page({ title, description, file, body, home = "" }) {
 <title>${title}</title>
 <meta name="description" content="${esc(description)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Orfea">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 ${address}
 <meta name="theme-color" content="#0e0a0b">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="icon" href="img/apple-touch-icon.png" sizes="180x180" type="image/png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<link rel="icon" href="${up}img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}img/apple-touch-icon.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="${up}img/apple-touch-icon.png">
+<link rel="preload" href="${up}fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${up}style.css">
+<script src="${up}site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 ${sprite}
 <header class="top">
-  <a class="brand" href="${home || "#top"}"><img src="img/icon.svg" width="34" height="34" alt="">Orfea</a>
+  <a class="brand" href="${home || "#top"}"><img src="${up}img/icon.svg" width="34" height="34" alt="">Orfea</a>
   <nav aria-label="Sections">${links}</nav>
   <a class="button small quiet top-github" href="${site.github}">${icon("github")}GitHub</a>
   <button class="menu-button" popovertarget="menu" aria-label="Open the menu">${icon("menu")}</button>
 </header>
 <div id="menu" popover>
   <button class="menu-button" popovertarget="menu" popovertargetaction="hide" aria-label="Close the menu">${icon("close")}</button>
-  <nav aria-label="Menu">${links}<a href="features.html">Every feature</a><a href="${site.github}">GitHub</a></nav>
+  <nav aria-label="Menu">${links}<a href="${up}features.html">Every feature</a><a href="${up}support/">Support</a><a href="${site.github}">GitHub</a></nav>
 </div>
 ${body}
 <footer class="wrap">
-  <a class="brand" href="${home || "#top"}"><img src="img/icon.svg" width="34" height="34" alt="">Orfea</a>
-  <nav aria-label="Footer"><a href="features.html">Every feature</a><a href="${site.github}">Source code</a><a href="${site.github}/blob/main/LICENSE">License (GPLv3)</a><a href="${site.github}/issues">Report a problem</a></nav>
+  <a class="brand" href="${home || "#top"}"><img src="${up}img/icon.svg" width="34" height="34" alt="">Orfea</a>
+  <nav aria-label="Footer"><a href="${up}features.html">Every feature</a><a href="${up}support/">Support</a><a href="${up}privacy/">Privacy policy</a><a href="${site.github}">Source code</a><a href="${site.github}/blob/main/LICENSE">License (GPLv3)</a></nav>
   <p>Orfea is an independent project. It isn’t affiliated with or endorsed by Apple Inc., Plex Inc., Jellyfin or Navidrome; their names are trademarks of their owners and only say what Orfea works with. Orfea contains no music and sells none.</p>
   <p>© 2026 Giuseppe Dallapé. Free software under the GNU General Public License, version 3.</p>
 </footer>

@@ -2,7 +2,7 @@
 //
 //   node build.mjs          build everything
 //   node build.mjs --list   only say which screenshots are still missing
-import { cp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { site } from "./src/config.mjs";
@@ -29,14 +29,16 @@ const parts = ["art.js", "studio.js", "equalizer.js", "signal.js", "page.js"];
 const code = await Promise.all(parts.map((name) => readFile(path.join(src, "js", name), "utf8")));
 await writeFile(path.join(out, "site.js"), `(() => {\n"use strict";\nconst COVERS = ${JSON.stringify(covers)};\n${code.join("\n")}\n})();\n`);
 
-for (const page of ["index", "features"]) {
+// The privacy policy and support have a folder each, for the short addresses the App Store asks for.
+for (const [page, file] of [["index", "index.html"], ["features", "features.html"], ["privacy", "privacy/index.html"], ["support", "support/index.html"]]) {
   const { default: render } = await import(`./src/pages/${page}.mjs`);
-  await writeFile(path.join(out, `${page}.html`), render());
+  await mkdir(path.dirname(path.join(out, file)), { recursive: true });
+  await writeFile(path.join(out, file), render());
 }
 await writeFile(path.join(out, ".nojekyll"), "");
 if (site.url) {
   await writeFile(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
-  await writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site.url}/</loc></url><url><loc>${site.url}/features.html</loc></url></urlset>\n`);
+  await writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "features.html", "support/", "privacy/"].map((page) => `<url><loc>${site.url}/${page}</loc></url>`).join("")}</urlset>\n`);
 }
 console.log("Built dist/.");
 report();

@@ -1,6 +1,6 @@
 # Orfea's website
 
-The site of [Orfea](https://github.com/giuseppedallape/orfea), a native music player for Plex, Jellyfin and Navidrome. Two static pages, without a framework: the home and the list of every feature. No cookies, no statistics, nothing loaded from other sites.
+The site of [Orfea](https://github.com/giuseppedallape/orfea), a native music player for Plex, Jellyfin and Navidrome. Static pages, without a framework: the home, the list of every feature, the [privacy policy](src/pages/privacy.mjs) and [support](src/pages/support.mjs). No cookies, no statistics, nothing loaded from other sites.
 
 ## Run it with Docker
 
@@ -12,10 +12,12 @@ It answers on http://localhost:8080. Two settings, both optional, can go in a `.
 
 | Setting | What it does |
 |---|---|
-| `SITE_URL` | The site's public address, e.g. `https://orfea.app`. Turns on the canonical address, the picture shown when the link is shared, `robots.txt` and the sitemap. Rebuild after changing it |
+| `SITE_URL` | The site's public address, e.g. `https://orfea.app`, for the canonical address, the picture shown when the link is shared, `robots.txt` and the sitemap. Left out, they follow the address each visit comes to. Set it if the site answers at more than one. Rebuild after changing it |
 | `PORT` | The port on the host. 8080 if you leave it out |
 
-The container runs nginx without root and with a read-only disk. It speaks plain HTTP: put it behind your own reverse proxy (Caddy, Traefik, nginx…) for HTTPS.
+The container runs nginx without root and with a read-only disk. It speaks plain HTTP: put it behind your own reverse proxy (Caddy, Traefik, nginx…) for HTTPS. The proxy has to pass on `Host` and `X-Forwarded-Proto`: Caddy and Traefik do by themselves, nginx needs `proxy_set_header`.
+
+The App Store asks for two addresses: they are `/privacy/` and `/support/`.
 
 ## Work on it
 
@@ -29,9 +31,11 @@ It builds the site in `dist/` and serves it on http://localhost:4173.
 
 | File | What's in it |
 |---|---|
-| `src/config.mjs` | GitHub link and the line about the release: what changes at launch |
+| `src/config.mjs` | GitHub link, contact address and the line about the release: what changes at launch |
 | `src/pages/index.mjs` | Text and structure of the home |
 | `src/pages/features.mjs` | The list of every feature |
+| `src/pages/privacy.mjs` | The privacy policy. It has to match what the app does |
+| `src/pages/support.mjs` | Support and common questions |
 | `src/style.css` | The look. Each section has its own colour (`--h`) |
 | `src/js/` | The three demos: Signal Path, equalizer, Wallpaper Studio |
 | `src/covers.mjs` | The invented sleeves drawn for the demos |

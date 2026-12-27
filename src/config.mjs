@@ -5,6 +5,8 @@ export const site = {
   // SITE_URL sets it from outside, as the container does.
   url: (process.env.SITE_URL ?? "").replace(/\/+$/, ""),
   github: "https://github.com/giuseppedallape/orfea",
+  // An address people can write to. While it's empty, the pages only point to GitHub.
+  email: "",
   // The line under the main buttons.
   status: "Not on the App Store yet. Coming soon for iOS, iPadOS, macOS and watchOS 26.",
 };
