@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+.env
+
+# Working material, kept on the Mac: the original screenshots (images/ has what the site needs),
+# the list they were taken from, and an alias to the app's own document.
+screens/*
+!screens/.gitkeep
+LISTA-SCREEN.md
+Orfea-Funzioni.md

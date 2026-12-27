@@ -1,0 +1,9 @@
+# Only what the Dockerfile copies.
+*
+!build.mjs
+!screens.mjs
+!package.json
+!nginx.conf
+!src
+!images
+**/.DS_Store

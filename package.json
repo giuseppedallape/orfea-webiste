@@ -1,0 +1,13 @@
+{
+  "name": "orfea-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && python3 -m http.server 4173 --directory dist",
+    "screens": "node build.mjs --list"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,23 @@
+// The app's twenty profiles, with its own values (Equalizer.swift). 32 Hz to 16 kHz, in dB.
+export const presets = [
+  ["flat", "Flat", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ["bassBoost", "Bass Boost", [5.5, 5, 4, 2, 0, 0, 0, 0, 0, 0]],
+  ["deepBass", "Deep Bass", [7, 5.5, 2, -1, -1, 0, 0, 0, 0, 0]],
+  ["bassCut", "Less Bass", [-6, -5, -3.5, -1.5, 0, 0, 0, 0, 0, 0]],
+  ["trebleBoost", "Treble Boost", [0, 0, 0, 0, 0, 0.5, 1.5, 3, 4.5, 5]],
+  ["trebleCut", "Less Treble", [0, 0, 0, 0, 0, -0.5, -1.5, -3, -4.5, -6]],
+  ["vocals", "Vocals", [-2.5, -2, -1.5, 0, 1.5, 3, 3.5, 2.5, 0.5, -0.5]],
+  ["loudness", "Loudness", [5, 4, 1.5, 0, -1, -1, 0, 1, 3, 4]],
+  ["acoustic", "Acoustic", [2.5, 2.5, 2, 0.5, 1, 1, 1.5, 2, 2, 1.5]],
+  ["classical", "Classical", [2, 1.5, 1, 0, -0.5, -0.5, 0, 1, 2, 2.5]],
+  ["electronic", "Electronic", [4.5, 4, 1.5, -0.5, -1.5, 0, 0.5, 1.5, 3, 4]],
+  ["hipHop", "Hip-Hop", [5, 4.5, 2, 1, -1, -0.5, 0.5, 0, 1.5, 2.5]],
+  ["jazz", "Jazz", [2, 2, 1, 1.5, -1, -1, 0, 1, 2, 2.5]],
+  ["pop", "Pop", [-1, 0.5, 2, 1.5, 0, 1.5, 2, 1.5, 1.5, 1]],
+  ["rnb", "R&amp;B", [3.5, 5, 3.5, 0.5, -1.5, -1, 1, 1.5, 2, 2.5]],
+  ["rock", "Rock", [4, 3, 2, 0.5, -1, -0.5, 1, 2.5, 3, 3.5]],
+  ["smallSpeakers", "Small Speakers", [-6, -1, 3.5, 3, 1, 0, 0, 0.5, 1, 1.5]],
+  ["car", "In the Car", [3, 2, -1, -2, -0.5, 0.5, 1.5, 2, 2.5, 2]],
+  ["night", "Late Night", [-7, -5, -2.5, 0, 1, 2, 2, 1, 0, -1.5]],
+  ["spoken", "Spoken Word", [-8, -5, -1.5, 0, 1, 3, 4, 3, 0.5, -2]],
+];
